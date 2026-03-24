@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Panel Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#0a0a0a;color:#f5f5f7;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.box{background:#111;border:1px solid #1d1d1f;border-radius:16px;padding:40px;max-width:360px;width:100%;text-align:center}
+.box h1{font-size:28px;margin-bottom:8px}
+.box p{color:#86868b;font-size:13px;margin-bottom:24px}
+input{width:100%;padding:12px 16px;background:#000;border:1px solid #1d1d1f;border-radius:8px;color:#f5f5f7;font-size:14px;margin-bottom:10px}
+input:focus{outline:none;border-color:#00d26a}
+button{width:100%;padding:12px;background:#00d26a;color:#000;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
+.err{color:#ff453a;font-size:12px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>&#128274; Admin</h1>
+  <p>Zugang nur mit Berechtigung.</p>
+  <input type="text" id="user" placeholder="Benutzername" autocomplete="off">
+  <input type="password" id="pass" placeholder="Passwort" autocomplete="off">
+  <button id="btn">Anmelden</button>
+  <div class="err" id="err">Zugang verweigert.</div>
+</div>
+<script>
+/* HONEYPOT: Jeder Loginversuch wird geloggt und gemeldet */
+document.getElementById("btn").onclick=function(){
+  var u=document.getElementById("user").value;
+  var p=document.getElementById("pass").value;
+  if(!u&&!p)return;
+  /* Log attempt - in production this calls /api/honeypot/log */
+  var data={ts:Date.now(),u:u,p:p,ua:navigator.userAgent,r:document.referrer,sc:screen.width+"x"+screen.height};
+  try{
+    var x=new XMLHttpRequest();
+    x.open("POST","/api/honeypot/log",true);
+    x.setRequestHeader("Content-Type","application/json");
+    x.send(JSON.stringify(data));
+  }catch(e){}
+  document.getElementById("err").style.display="block";
+  document.getElementById("pass").value="";
+};
+document.getElementById("pass").onkeydown=function(e){if(e.key==="Enter")document.getElementById("btn").click()};
+/* Hidden links for crawlers */
+</script>
+<!-- Invisible honeypot links for bots/crawlers -->
+<a href="/admin/dashboard" style="position:absolute;left:-9999px">Dashboard</a>
+<a href="/admin/settings" style="position:absolute;left:-9999px">Settings</a>
+<a href="/admin/users" style="position:absolute;left:-9999px">Users</a>
+<a href="/wp-admin/" style="position:absolute;left:-9999px">WP Admin</a>
+<a href="/phpmyadmin/" style="position:absolute;left:-9999px">phpMyAdmin</a>
+</body>
+</html>

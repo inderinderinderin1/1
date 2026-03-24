@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Produkt</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>if(!sessionStorage.getItem("sa"))window.location.replace("../gate.html");</script>
+  <style>
+  .pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1000px;margin:0 auto}
+  .pd-card{background:var(--bg-2);border:1px solid var(--bd);border-radius:var(--r3);overflow:hidden}
+  .pd-img{width:100%;height:320px;background:linear-gradient(135deg,#1a1a3e,#0d0d1a);display:flex;align-items:center;justify-content:center;font-size:80px;color:rgba(255,255,255,.1)}
+  .pd-title{font-size:24px;font-weight:700;padding:20px 20px 4px}
+  .pd-sub{font-size:13px;color:var(--tx3);padding:0 20px 16px}
+  .pd-desc{font-size:14px;color:var(--tx2);padding:0 20px 20px;line-height:1.7}
+  .pd-variants{padding:20px}
+  .pd-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd);font-size:14px}
+  .pd-row:last-child{border-bottom:none}
+  .pd-amount{color:var(--tx2)}
+  .pd-price{font-weight:600;color:var(--c1)}
+  .pd-add{display:flex;gap:10px;padding:20px;border-top:1px solid var(--bd);align-items:center}
+  .pd-add select{flex:1;padding:12px;background:var(--bg-0);border:1px solid var(--bd);border-radius:var(--r1);color:var(--tx);font-size:14px}
+  @media(max-width:768px){.pd-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-content">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">SM</div>
+        <div class="logo-text">Stoff-Market</div>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn btn-o btn-sm">&#8592; Zurueck</a>
+        <button class="icon-btn cart-trigger" id="btnCart" title="Warenkorb">&#128722;<span class="cart-badge hidden" id="cartBadge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div style="padding:40px 20px">
+    <div class="pd-grid" id="pdGrid"></div>
+  </div>
+
+  <footer class="footer">Stoff-Market</footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+  !function(){
+    var P=[
+      {i:1,n:"Cali Runtz",s:"Premium California Import",d:"Suesser bonbonartiger Geschmack mit cremigen Untertonen. Aussergewoehnliche Qualitaet von der US Westkueste.",c:"cali",v:[{a:"2g",p:60},{a:"5g",p:130},{a:"10g",p:240},{a:"25g",p:550}]},
+      {i:2,n:"Cali Gelato",s:"Smooth Dessert Flavor",d:"Sanfter dessert-aehnlicher Geschmack mit Beeren- und Zitrusnoten. Top Shelf Qualitaet.",c:"cali",v:[{a:"2g",p:60},{a:"5g",p:130},{a:"10g",p:240},{a:"25g",p:550}]},
+      {i:3,n:"Cali Cookies",s:"Authentic OG Genetics",d:"Reicher Cookie-Teig-Geschmack mit erdigen Untertonen. Authentische OG Genetik.",c:"cali",v:[{a:"2g",p:65},{a:"5g",p:140},{a:"10g",p:260},{a:"25g",p:600}]},
+      {i:4,n:"Amnesia Haze",s:"Legendary Sativa",d:"Legendaere sativa-dominante Sorte. Zitrus- und Zitronenaroma mit aufmunternden Effekten.",c:"haze",v:[{a:"5g",p:55},{a:"10g",p:100},{a:"25g",p:220},{a:"50g",p:400}]},
+      {i:5,n:"Super Silver Haze",s:"Award-Winning Classic",d:"Preisgekroente Haze-Varietaet. Komplexer wuerziger Pfeffer-Geschmack mit langanhaltenden Effekten.",c:"haze",v:[{a:"5g",p:60},{a:"10g",p:110},{a:"25g",p:240},{a:"50g",p:450}]},
+      {i:6,n:"OG Kush",s:"West Coast Original",d:"Der originale Westkuesten-Klassiker. Erdige Kiefern- und Holzgeschmacksnoten.",c:"haze",v:[{a:"5g",p:60},{a:"10g",p:110},{a:"25g",p:250},{a:"50g",p:480}]},
+      {i:7,n:"Bubble Kush",s:"Sweet Indica Relaxation",d:"Suesse indica-dominante Kush-Varietaet. Kaugummi-Suesse trifft auf klassische Erdigkeit.",c:"haze",v:[{a:"5g",p:55},{a:"10g",p:100},{a:"25g",p:220},{a:"50g",p:420}]},
+      {i:8,n:"Keta (Needles)",s:"Pharmaceutical Grade",d:"Premium Qualitaet in praktischer Nadelform. Pharmazeutische Reinheit.",c:"special",v:[{a:"0.5g",p:50},{a:"1g",p:90},{a:"2g",p:160},{a:"5g",p:350}]},
+      {i:9,n:"MDMA Kristalle",s:"Lab-Tested Purity",d:"Reines kristallines MDMA. Labortestete Reinheit und Potenz.",c:"special",v:[{a:"1g",p:80},{a:"2g",p:150},{a:"5g",p:350},{a:"10g",p:650}]},
+      {i:10,n:"Mokka Special",s:"Exklusiv bei uns",d:"Einzigartige Mokka-Varietaet. Reichhaltiger Mokka-Kaffeegeschmack.",c:"special",v:[{a:"5g",p:70},{a:"10g",p:130},{a:"25g",p:300},{a:"50g",p:550}]},
+      {i:11,n:"Speed (Amphetamin)",s:"Clean Stimulation",d:"Hochwertige Amphetamin-Paste. Getrocknet und gebrauchsfertig.",c:"special",v:[{a:"1g",p:25},{a:"5g",p:100},{a:"10g",p:180},{a:"25g",p:400}]},
+      {i:12,n:"Premium Extrakt #1",s:"Solventless Gold",d:"Erstklassiger loesemittelfreier Extrakt. Goldene Farbe, unglaubliches Terpenprofil.",c:"extrakt",v:[{a:"0.5g",p:40},{a:"1g",p:70},{a:"2g",p:130},{a:"5g",p:300}]},
+      {i:13,n:"Premium Extrakt #2",s:"Full Spectrum",d:"Zweite Premium-Extrakt-Varietaet. Volles Spektrum Extraktion.",c:"extrakt",v:[{a:"0.5g",p:40},{a:"1g",p:70},{a:"2g",p:130},{a:"5g",p:300}]}
+    ];
+
+    var id=parseInt(sessionStorage.getItem("sp"));
+    var p=P.find(function(x){return x.i===id});
+    var grid=document.getElementById("pdGrid");
+    if(!p||!grid){if(grid)grid.innerHTML='<p style="color:var(--tx3);text-align:center;padding:60px">Produkt nicht gefunden</p>';return}
+
+    grid.innerHTML=
+      '<div class="pd-card"><div class="pd-img">&#127811;</div><div class="pd-title">'+p.n+'</div><div class="pd-sub">'+p.s+'</div><div class="pd-desc">'+p.d+'</div></div>'
+      +'<div class="pd-card"><div style="padding:20px;border-bottom:1px solid var(--bd);font-weight:600;font-size:16px">Preisliste</div><div class="pd-variants">'
+      +p.v.map(function(v){return '<div class="pd-row"><span class="pd-amount">'+v.a+'</span><span class="pd-price">'+v.p.toFixed(2)+' EUR</span></div>'}).join("")
+      +'</div><div class="pd-add"><select id="varSelect">'+p.v.map(function(v,idx){return '<option value="'+idx+'">'+v.a+' - '+v.p.toFixed(2)+' EUR</option>'}).join("")+'</select><button class="btn btn-p" id="addBtn">Hinzufuegen</button></div></div>';
+
+    var cart=JSON.parse(sessionStorage.getItem("ct")||"[]");
+    var badge=document.getElementById("cartBadge");
+    if(badge){var t=cart.reduce(function(s,x){return s+x.q},0);badge.textContent=t;badge.classList.toggle("hidden",t===0)}
+
+    document.getElementById("addBtn").onclick=function(){
+      var sel=document.getElementById("varSelect");
+      var vi=parseInt(sel.value);
+      var v=p.v[vi];
+      var ex=cart.find(function(x){return x.pi===p.i&&x.vr===v.a});
+      if(ex){ex.q+=1}else{cart.push({id:Date.now(),pi:p.i,nm:p.n,vr:v.a,pr:v.p,q:1})}
+      sessionStorage.setItem("ct",JSON.stringify(cart));
+      if(badge){var t=cart.reduce(function(s,x){return s+x.q},0);badge.textContent=t;badge.classList.remove("hidden")}
+      toast("Produkt hinzugefuegt","success");
+    };
+
+    function toast(m,t){var e=document.getElementById("toast");if(!e)return;e.textContent=m;e.className="toast "+(t||"");setTimeout(function(){e.classList.add("show")},10);setTimeout(function(){e.classList.remove("show")},3000)}
+  }();
+  </script>
+</body>
+</html>

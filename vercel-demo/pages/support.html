@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Support</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>if(!sessionStorage.getItem("sa"))window.location.replace("../gate.html");</script>
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-content">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">SM</div>
+        <div class="logo-text">Stoff-Market</div>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn btn-o btn-sm">&#8592; Zurueck</a>
+      </div>
+    </div>
+  </header>
+
+  <div style="max-width:600px;margin:0 auto;padding:40px 20px">
+    <h1 style="font-size:26px;font-weight:700;text-align:center;margin-bottom:8px">&#128172; Support</h1>
+    <p style="text-align:center;color:var(--tx2);font-size:14px;margin-bottom:32px">Gib deine Support-ID ein, um den Status deiner Bestellung abzufragen</p>
+
+    <div style="background:var(--bg-2);border:1px solid var(--bd);border-radius:var(--r3);overflow:hidden;margin-bottom:24px">
+      <div style="padding:18px 20px;background:var(--bg-1);border-bottom:1px solid var(--bd);font-weight:600;font-size:15px">Anfrage erstellen</div>
+      <div style="padding:18px 20px">
+        <div class="form-group">
+          <label class="form-label">Support-ID</label>
+          <input type="text" class="form-input" id="supId" placeholder="SUP-XXXX-XXXXXXXX" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:1px">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kategorie</label>
+          <select class="form-input" id="supCat" style="cursor:pointer">
+            <option value="">Bitte waehlen...</option>
+            <option value="status">Bestellstatus abfragen</option>
+            <option value="payment">Zahlung nicht erkannt</option>
+            <option value="shipping">Versand / Lieferzeit</option>
+            <option value="quality">Qualitaetsproblem</option>
+            <option value="other">Sonstiges</option>
+          </select>
+        </div>
+        <button class="btn btn-p" style="width:100%" id="supSubmit">Anfrage senden</button>
+      </div>
+    </div>
+
+    <div id="supResult" class="hidden" style="background:var(--bg-2);border:1px solid var(--c1);border-radius:var(--r3);padding:24px;text-align:center">
+      <div style="font-size:28px;margin-bottom:12px">&#10003;</div>
+      <h3 style="margin-bottom:12px;color:var(--c1)">Anfrage erhalten</h3>
+      <p style="color:var(--tx2);font-size:14px" id="supMsg"></p>
+    </div>
+
+    <div style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);border-radius:var(--r2);padding:14px 18px;margin-top:20px;font-size:13px;color:var(--tx2)">
+      &#128274; Kein freier Text noetig. Waehle einfach die passende Kategorie. Unsere automatisierten Systeme bearbeiten die meisten Anfragen sofort.
+    </div>
+  </div>
+
+  <footer class="footer">Stoff-Market</footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+  !function(){
+    var REPLIES={
+      status:"Deine Bestellung wird aktuell bearbeitet. Standard-Lieferzeit: 3-5 Werktage nach Zahlungseingang.",
+      payment:"Zahlungen werden automatisch geprueft. Bitcoin-Transaktionen benoetigen 2 Bestaetigungen. Monero-Zahlungen werden innerhalb von 30 Minuten erkannt.",
+      shipping:"Pakete werden taeglich versendet. Tracking ist aus Sicherheitsgruenden nicht verfuegbar. Lieferzeit DE: 3-5 Werktage.",
+      quality:"Bitte kontaktiere uns mit Foto-Dokumentation ueber den sicheren Kanal. Wir pruefen jede Reklamation individuell.",
+      other:"Deine Anfrage wurde weitergeleitet. Bearbeitungszeit: 24-48 Stunden."
+    };
+
+    var btn=document.getElementById("supSubmit");
+    if(btn)btn.onclick=function(){
+      var id=document.getElementById("supId").value.trim();
+      var cat=document.getElementById("supCat").value;
+      if(!id||!cat){toast("Bitte alle Felder ausfuellen","error");return}
+      if(id.length<8){toast("Ungueltige Support-ID","error");return}
+      var msg=REPLIES[cat]||REPLIES.other;
+      document.getElementById("supMsg").textContent=msg;
+      document.getElementById("supResult").classList.remove("hidden");
+      btn.style.display="none";
+      toast("Anfrage bearbeitet","success");
+    };
+
+    function toast(m,t){var e=document.getElementById("toast");if(!e)return;e.textContent=m;e.className="toast "+(t||"");setTimeout(function(){e.classList.add("show")},10);setTimeout(function(){e.classList.remove("show")},3000)}
+  }();
+  </script>
+</body>
+</html>

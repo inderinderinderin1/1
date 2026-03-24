@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'">
+  <title>SM</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+
+  <!-- PoW Anti-Bot Challenge -->
+  <div class="pow-overlay" id="powOverlay">
+    <div class="pow-logo">SM</div>
+    <div class="pow-label" id="powText">Sicherheitscheck...</div>
+    <div class="pow-track"><div class="pow-bar" id="powBar"></div></div>
+  </div>
+
+  <noscript>
+    <div style="background:#000;color:#f5f5f7;font-family:system-ui,sans-serif;padding:60px 24px;max-width:600px;margin:0 auto;text-align:center">
+      <div style="font-size:48px;font-weight:700;color:#00d26a;margin-bottom:16px">SM</div>
+      <p style="color:#86868b;font-size:14px;margin-bottom:24px">JavaScript ist deaktiviert. Bestellung per PGP moeglich.</p>
+      <div style="background:#111;border:1px solid #1d1d1f;border-radius:16px;padding:24px;text-align:left">
+        <p style="color:#00d26a;font-size:13px;font-weight:600;margin-bottom:12px">Bestellformat (PGP-verschluesselt senden):</p>
+        <pre style="font-size:12px;color:#f5f5f7;white-space:pre-wrap;margin:0">Produkt: [Name + Menge]
+Name: [Empfaenger]
+Adresse: [Strasse, PLZ Ort]
+Zahlung: BTC / XMR</pre>
+      </div>
+    </div>
+  </noscript>
+
+  <div class="shop-content">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="top-bar-content">
+        <div class="top-bar-left">
+          <div class="top-bar-item" data-de="&#10003; Versand DE" data-en="&#10003; Ship DE"><span>&#10003;</span><span>Versand DE</span></div>
+          <div class="top-bar-item" data-de="&#128274; No Logs" data-en="&#128274; No Logs"><span>&#128274;</span><span>No Logs</span></div>
+          <div class="top-bar-item" style="color:var(--orange)" data-de="&#9888; MBW: 50&euro; / 3 Rezepte" data-en="&#9888; Min: 50&euro; / 3 Rx"><span>&#9888;</span><span>MBW: 50&euro; / 3 Rezepte</span></div>
+        </div>
+        <div class="top-bar-right">
+          <div class="top-bar-item" data-de="&#9889; 2-3 Werktage" data-en="&#9889; 2-3 Days"><span>&#9889;</span><span>2-3 Werktage</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+      <div class="header-content">
+        <a href="./index.html" class="logo">
+          <div class="logo-icon">SM</div>
+          <div class="logo-text">Stoff-Market</div>
+        </a>
+        <div class="header-actions">
+          <div class="lang-switch">
+             <button onclick="window._setLang('de')" class="lang-btn active" id="btn-lang-de">&#127465;&#127466;</button>
+             <button onclick="window._setLang('en')" class="lang-btn" id="btn-lang-en">&#127468;&#127463;</button>
+          </div>
+          <button id="openSupport" title="Support">&#128172;</button>
+          <button id="cartToggle" class="cart-count" data-count="0" title="Warenkorb">&#128722;</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge" data-de="&#9679; Jetzt verfuegbar" data-en="&#9679; Available now">&#9679; Jetzt verfuegbar</div>
+      <h1 data-de="Premium Qualitaet. Maximale Diskretion." data-en="Premium Quality. Maximum Discretion.">Premium Qualitaet. Maximale Diskretion.</h1>
+      <p data-de="Laborgetestet. Versand aus Deutschland. Zahlung in BTC &amp; XMR. Keine Logs, keine Spuren." data-en="Lab tested. Shipped from Germany. Payment in BTC &amp; XMR. No logs, no traces.">Laborgetestet. Versand aus Deutschland. Zahlung in BTC &amp; XMR. Keine Logs, keine Spuren.</p>
+      
+      <!-- Bestell-Regeln Infos -->
+      <div style="display:flex;justify-content:center;gap:20px;margin-top:24px;flex-wrap:wrap">
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);padding:12px 20px;border-radius:12px;display:flex;align-items:center;gap:10px">
+          <span style="font-size:20px">&#128722;</span>
+          <div style="text-align:left"><strong style="display:block;font-size:13px">50,00 &#8364; MBW</strong><span style="font-size:11px;color:var(--gray)">Allgemeiner Mindestbestellwert</span></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);padding:12px 20px;border-radius:12px;display:flex;align-items:center;gap:10px">
+          <span style="font-size:20px">&#128203;</span>
+          <div style="text-align:left"><strong style="display:block;font-size:13px">3 Rezepte</strong><span style="font-size:11px;color:var(--gray)">Mindestabnahme (Blanco/Gefuellt)</span></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);padding:12px 20px;border-radius:12px;display:flex;align-items:center;gap:10px">
+          <span style="font-size:20px">&#128666;</span>
+          <div style="text-align:left"><strong style="display:block;font-size:13px">Gratis Versand</strong><span style="font-size:11px;color:var(--gray)">Per Rabattcode m&ouml;glich</span></div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-de="Sortiment ansehen" data-en="View Products" onclick="document.getElementById('productSection').scrollIntoView({behavior:'smooth'})">Sortiment ansehen</button>
+        <button class="btn btn-ghost" data-de="Support kontaktieren" data-en="Contact Support" id="openSupportHero">Support kontaktieren</button>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <nav class="categories">
+      <div class="cat-scroll" id="catScroll"></div>
+    </nav>
+
+    <!-- Products -->
+    <main class="products" id="productSection">
+      <h2 class="section-title" data-de="Unser Sortiment" data-en="Our Products">Unser Sortiment</h2>
+      <p class="section-sub" data-de="Auswahl unserer aktuellen Produkte" data-en="Selection of our current products">Auswahl unserer aktuellen Produkte</p>
+      <div class="product-grid" id="productGrid"></div>
+    </main>
+
+    <!-- Packstation Banner -->
+    <section class="pack-banner">
+      <div class="pack-card">
+        <div class="pack-icon"><img src="./assets/img/dhl-logo.png" style="width:40px;height:40px;object-fit:contain;border-radius:8px"></div>
+        <div class="pack-content">
+          <h3 data-de="Packstation-Service" data-en="Relay Station Service">Packstation-Service</h3>
+          <p data-de="Empfange deine Bestellung an einer unserer Packstationen. Du erhaeltst nach Versand einen Abholcode fuer den Automaten. Maximale Anonymitaet — kein Name, keine Adresse noetig." data-en="Receive your order at one of our relay stations. You will get a pickup code after shipment. Maximum anonymity — no name, no address needed.">Empfange deine Bestellung an einer unserer Packstationen. Du erhaeltst nach Versand einen Abholcode fuer den Automaten. Maximale Anonymitaet — kein Name, keine Adresse noetig.</p>
+          <div class="pack-price">39 &#8364;<span> / Bestellung</span></div>
+        </div>
+        <button class="btn btn-primary" onclick="addPackstation()">Zum Warenkorb</button>
+      </div>
+    </section>
+
+    <!-- Cart Slide Panel -->
+    <div class="cart-overlay" id="cartOverlay">
+      <div class="cart-panel">
+        <div class="cart-header">
+          <h3>Warenkorb</h3>
+          <button class="modal-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <div class="cart-empty"><div class="empty-icon">&#128722;</div><p>Dein Warenkorb ist leer</p></div>
+        </div>
+        <div class="cart-footer">
+          <div class="cart-discount">
+            <input type="text" id="discountInput" placeholder="Rabattcode eingeben" class="form-input" autocomplete="off">
+          </div>
+          <div class="cart-total"><span>Gesamt</span><span class="total-amount" id="cartTotal">0.00 &#8364;</span></div>
+          <button class="btn btn-primary" style="width:100%" id="checkoutBtn">Zur Kasse</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div class="modal-overlay" id="supportModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>&#128172; Support</h3>
+          <button class="modal-close" id="closeSupport">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="color:var(--gray);font-size:13px;margin-bottom:16px">Gib deine Support-ID ein und waehle eine Kategorie.</p>
+          <div class="form-group"><label class="form-label">Support-ID</label><input type="text" class="form-input" id="supId" placeholder="SUP-XXXX-XXXXXXXX" autocomplete="off"></div>
+          <div class="form-group"><label class="form-label">Kategorie</label>
+            <select class="form-input form-select" id="supCat">
+              <option value="status">Bestellstatus</option>
+              <option value="payment">Zahlung</option>
+              <option value="shipping">Versand</option>
+              <option value="quality">Qualitaet</option>
+              <option value="other">Sonstiges</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" style="width:100%" id="supSubmit">Anfrage senden</button>
+          <div id="supReply" style="display:none;margin-top:16px;background:var(--bg);border:1px solid rgba(0,210,106,.15);border-radius:12px;padding:16px">
+            <p style="font-size:12px;color:var(--green);font-weight:600;margin-bottom:6px">Automatische Antwort:</p>
+            <p style="font-size:13px;color:var(--white)" id="supReplyText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Modal (populated by JS) -->
+    <div class="modal-overlay" id="detailModal">
+      <div class="modal" id="detailContent"></div>
+    </div>
+
+    <!-- Rezept Form Modal -->
+    <div class="modal-overlay" id="rezeptModal">
+      <div class="modal" id="rezeptContent"></div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+      <div class="checkout-container">
+        
+        <div class="co-header">
+          <h2>Kasse</h2>
+          <button class="co-close" id="checkoutClose">&times;</button>
+        </div>
+        
+        <div class="co-body">
+          
+          <!-- Kontaktdaten -->
+          <div class="co-section active" id="coSec1">
+            <div class="co-section-head">
+              <div class="co-icon">&#128222;</div>
+              <div>
+                <div class="co-title">Sichere Kontaktdaten</div>
+                <div class="co-sub">Waehle deinen bevorzugten verschluesselten Messenger fuer sichere Kommunikation</div>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Messenger-Dienst*</label>
+              <div class="co-grid">
+                <select class="form-input form-select" id="coMessenger">
+                  <option value="">Messenger auswaehlen...</option>
+                  <option value="session">Session ID</option>
+                  <option value="threema">Threema</option>
+                  <option value="telegram">Telegram</option>
+                  <option value="wickr">Wickr</option>
+                </select>
+                <input type="text" class="form-input" id="coContactId" placeholder="ID / Benutzername" autocomplete="off">
+              </div>
+            </div>
+            <div class="co-notice">
+              <div class="co-notice-icon">&#128110;</div>
+              <div style="color:var(--gray)">
+                <strong style="color:var(--green);display:block;margin-bottom:4px">100% Privat & Sicher</strong>
+                Deine Kontaktdaten werden verschluesselt uebertragen und nur fuer die Bestellkommunikation verwendet. Keine Weitergabe an Dritte.
+              </div>
+            </div>
+          </div>
+          
+          <!-- Lieferadresse -->
+          <div class="co-section" id="coSec2">
+            <div class="co-section-head">
+              <div class="co-icon">&#127968;</div>
+              <div>
+                <div class="co-title">Deine Lieferadresse</div>
+                <div class="co-sub">Gib deine Lieferadresse ein - wir versenden diskret und sicher</div>
+              </div>
+            </div>
+            
+            <label class="form-label" style="margin-bottom:12px">Adresstyp</label>
+            <div class="co-type-selector">
+              <div class="co-type-btn active" onclick="_setAddrType('home')" id="btnAddrHome">
+                <div class="co-type-name">&#127968; Standard-Adresse</div>
+                <div class="co-type-desc">Lieferung an deine Hausadresse</div>
+              </div>
+              <div class="co-type-btn" onclick="_setAddrType('pack')" id="btnAddrPack">
+                <div class="co-type-name"><img src="./assets/img/dhl-logo.png" class="co-type-logo"> DHL-Packstation</div>
+                <div class="co-type-desc">Lieferung an eine DHL Packstation</div>
+              </div>
+              <div class="co-type-btn" onclick="_setAddrType('post')" id="btnAddrPost">
+                <div class="co-type-name"><img src="./assets/img/dhl-logo.png" class="co-type-logo"> DHL-Filiale</div>
+                <div class="co-type-desc">Lieferung an eine Postfiliale</div>
+              </div>
+            </div>
+            
+            <div id="addrHomeFields">
+              <div class="co-grid">
+                <div class="form-group"><label class="form-label">Vollstaendiger Name*</label><input type="text" class="form-input" id="coName" placeholder="Max Mustermann" autocomplete="off"></div>
+                <div class="form-group"><label class="form-label">Adresszusatz</label><input type="text" class="form-input" id="coZusatz" placeholder="Adresszusatz (optional)" autocomplete="off"></div>
+              </div>
+              <div class="co-grid">
+                <div class="form-group"><label class="form-label">Strasse*</label><input type="text" class="form-input" id="coStrasse" placeholder="Musterstr." autocomplete="off"></div>
+                <div class="form-group"><label class="form-label">Hausnummer*</label><input type="text" class="form-input" id="coHausnr" placeholder="123a" autocomplete="off"></div>
+              </div>
+              <!-- Honeypot field (hidden from users, attractive to bots) -->
+              <div style="display:none !important" aria-hidden="true">
+                <input type="text" name="email" id="coHoneypot" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+            
+            <div id="addrPackFields" style="display:none">
+              <div class="co-grid">
+                <div class="form-group"><label class="form-label">Dein Name* (Fake Name moeglich bei anonymen Stationen)</label><input type="text" class="form-input" id="coPackName" placeholder="Max Mustermann" autocomplete="off"></div>
+                <div class="form-group"><label class="form-label">Postnummer*</label><input type="text" class="form-input" id="coPostnr" placeholder="12345678" autocomplete="off"></div>
+              </div>
+              <div class="co-grid">
+                <div class="form-group"><label class="form-label">Packstation / Filiale Nr*</label><input type="text" class="form-input" id="coPacknr" placeholder="Packstation 123" autocomplete="off"></div>
+                <div class="form-group"><label class="form-label">Strasse der Station (Optional)</label><input type="text" class="form-input" id="coPackStrasse" placeholder="Musterstr." autocomplete="off"></div>
+              </div>
+            </div>
+            
+            <div class="co-grid">
+              <div class="form-group"><label class="form-label">Postleitzahl*</label><input type="text" class="form-input" id="coPlz" placeholder="12345" autocomplete="off"></div>
+              <div class="form-group"><label class="form-label">Stadt/Ort*</label><input type="text" class="form-input" id="coOrt" placeholder="Berlin" autocomplete="off"></div>
+            </div>
+            <div class="co-grid">
+              <div class="form-group"><label class="form-label">Land*</label><select class="form-input form-select" id="coLand"><option value="DE">Deutschland</option></select></div>
+              <div></div>
+            </div>
+            
+            <!-- Optionaler Packstation-Miet-Banner -->
+            <div class="co-notice" style="margin-top:0" id="packRentBanner">
+              <div class="checkbox-wrap" style="margin-bottom:0;align-items:flex-start">
+                <input type="checkbox" id="coRentPack" onchange="_calcCheckoutTotal()" style="margin-top:3px">
+                <div>
+                  <strong style="display:block;color:var(--white);font-size:14px;margin-bottom:2px">Packstation mieten (+ 39,00 &#8364;)</strong>
+                  <span style="color:var(--gray)">Profitiere von unserem anonymen Packstations-Service. Du bekommst einen Abholcode geliefert. Keine echte Adresse, kein echter Name notwendig.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Extras -->
+          <div class="co-accordion" onclick="_toggleAcc('accAbsender')">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="co-icon" style="width:30px;height:30px;font-size:14px;border-radius:8px">&#128101;</div>
+              <div style="font-size:14px;font-weight:600">Optionaler Wunschabsender <span style="font-weight:400;color:var(--gray);font-size:11px;display:block">Gib eine alternative Absenderadresse an</span></div>
+            </div>
+            <div style="color:var(--gray);font-size:12px">&#9660;</div>
+          </div>
+          <div class="co-accordion-content" id="accAbsender">
+            <input type="text" class="form-input" id="coAbsender" placeholder="Z.B. Mustermann GmbH, Teststr. 1, 12345 Berlin" autocomplete="off">
+          </div>
+          
+          <div class="co-accordion" onclick="_toggleAcc('accDiscount')">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="co-icon" style="width:30px;height:30px;font-size:14px;border-radius:8px">&#127915;</div>
+              <div style="font-size:14px;font-weight:600">Hast du einen Rabattcode? <span style="font-weight:400;color:var(--gray);font-size:11px;display:block">Gib deinen Code ein und spare</span></div>
+            </div>
+            <div style="color:var(--gray);font-size:12px">&#9660;</div>
+          </div>
+          <div class="co-accordion-content" id="accDiscount">
+            <div style="display:flex;gap:10px">
+              <input type="text" class="form-input" id="coDiscountCode" placeholder="CODE123" onkeyup="this.value=this.value.toUpperCase()">
+              <button class="btn btn-o" style="padding:0 20px" onclick="_checkDiscount()">Pruefen</button>
+            </div>
+            <div id="discountStatus" style="font-size:11px;margin-top:6px;min-height:14px"></div>
+          </div>
+
+          <div class="co-accordion" onclick="_toggleAcc('accBemerkung')">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="co-icon" style="width:30px;height:30px;font-size:14px;border-radius:8px">&#128172;</div>
+              <div style="font-size:14px;font-weight:600">Bemerkung beifuegen? <span style="font-weight:400;color:var(--gray);font-size:11px;display:block">Fuege eine persoenliche Nachricht zu deiner Bestellung hinzu</span></div>
+            </div>
+            <div style="color:var(--gray);font-size:12px">&#9660;</div>
+          </div>
+          <div class="co-accordion-content" id="accBemerkung">
+            <textarea class="form-input" id="coBemerkung" placeholder="Deine Bemerkung..." style="min-height:80px;resize:vertical"></textarea>
+          </div>
+          
+          <div class="checkbox-wrap">
+             <input type="checkbox" id="coAgb">
+             <label for="coAgb">Ich habe die <a href="#">AGB</a> gelesen und akzeptiere sie</label>
+          </div>
+          
+          <!-- Zahlungsmethode -->
+          <div class="co-section" id="coSec3">
+             <div class="co-section-head" style="margin-bottom:16px">
+              <div class="co-icon">&#127760;</div>
+              <div>
+                <div class="co-title">Zahlungsmethode</div>
+                <div class="co-sub">Waehle deine bevorzugte Kryptowaehrung fuer die Zahlung</div>
+              </div>
+            </div>
+            <div class="co-payment" id="btnPayBtc" onclick="_setPayType('btc')">
+              <div class="co-payment-title">Alle Kryptowaehrungen</div>
+              <div class="co-payment-desc">Zahle mit jeder beliebigen Kryptowaehrung ausser Monero (XMR)</div>
+            </div>
+            <div id="coCoinSelect" style="display:none;margin-top:8px">
+              <label class="form-label">Waehle deine Waehrung</label>
+              <select class="form-input form-select" id="coCoin">
+                <option value="btc">Bitcoin (BTC)</option>
+                <option value="ltc">Litecoin (LTC)</option>
+                <option value="eth">Ethereum (ETH)</option>
+                <option value="usdttrc20">USDT (TRC-20)</option>
+                <option value="usdt">USDT (ERC-20)</option>
+                <option value="bch">Bitcoin Cash (BCH)</option>
+                <option value="doge">Dogecoin (DOGE)</option>
+                <option value="sol">Solana (SOL)</option>
+              </select>
+            </div>
+            <div class="co-payment active" id="btnPayXmr" onclick="_setPayType('xmr')">
+              <div class="co-payment-title">Monero (XMR)</div>
+              <div class="co-payment-desc">Zahle ausschliesslich mit Monero (Hoechste Diskretion garantiert)</div>
+            </div>
+          </div>
+          
+          <!-- Summary -->
+          <div class="co-summary">
+            <div id="minOrderWarn" style="display:none;background:rgba(255,152,0,0.1);color:var(--orange);padding:10px;border-radius:8px;font-size:12px;margin-bottom:12px;border:1px solid rgba(255,152,0,0.3)"></div>
+            <div class="co-summary-row"><span class="label">Zwischensumme</span><span id="coSubtotal">0.00 &#8364;</span></div>
+            <div class="co-summary-row" id="coRowDiscount" style="display:none"><span class="label">Rabatt</span><span style="color:var(--c1)" id="coDiscount">-0.00 &#8364;</span></div>
+            <div class="co-summary-row"><span class="label">Versand national</span><span id="coShipping">10.00 &#8364;</span></div>
+            <div class="co-summary-row" id="coRowRent" style="display:none"><span class="label">Packstation-Miete</span><span style="color:var(--orange)">39.00 &#8364;</span></div>
+            <div class="co-summary-row total"><span class="label" style="color:var(--white)">Gesamtbetrag</span><span id="coTotal">0.00 &#8364;</span></div>
+          </div>
+          
+          <!-- Math Captcha -->
+          <div class="co-math">
+            <label class="form-label" style="color:var(--green)">Sicherheitsfrage: <span id="mathQ">9 - 5 = ?</span></label>
+            <input type="number" class="form-input" id="coMathAns" placeholder="Antwort (erforderlich)" autocomplete="off">
+          </div>
+          
+          <div style="display:flex;justify-content:flex-end">
+            <button class="btn btn-primary" id="coSubmitBtn" style="padding:16px 32px;font-size:16px" onclick="_submitCheckout()">Bestellung aufgeben</button>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      Stoff-Market &bull; Diskretion ist unser Standard &bull; <a href="#" id="footerSupport">Support</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./assets/js/challenge.js"></script>
+  <script src="./assets/js/shop.js"></script>
+  <script>
+  (function(){
+    function bindSupport(){
+      var modal=document.getElementById("supportModal");
+      ["openSupport","openSupportHero","footerSupport"].forEach(function(id){
+        var el=document.getElementById(id);
+        if(el)el.onclick=function(e){e.preventDefault();modal.classList.add("active")};
+      });
+      document.getElementById("closeSupport").onclick=function(){modal.classList.remove("active")};
+      modal.onclick=function(e){if(e.target===modal)modal.classList.remove("active")};
+      document.getElementById("supSubmit").onclick=function(){
+        var sid=document.getElementById("supId").value.trim();
+        if(!sid){window._toast&&_toast("Support-ID fehlt","error");return}
+        var cat=document.getElementById("supCat").value;
+        var replies={status:"Bestellung wird bearbeitet. Standard-Lieferzeit: 3-5 Werktage nach Zahlungseingang.",payment:"Zahlungen werden automatisch geprueft. Bitcoin: 2 Bestaetigungen. Monero: ca. 30 Minuten.",shipping:"Pakete werden taeglich versendet. Lieferzeit DE: 3-5 Werktage.",quality:"Bitte dokumentiere das Problem. Wird individuell geprueft.",other:"Anfrage weitergeleitet. Bearbeitungszeit: 24-48 Stunden."};
+        document.getElementById("supReplyText").textContent=replies[cat]||replies.other;
+        document.getElementById("supReply").style.display="block";
+      };
+    }
+    bindSupport();
+  })();
+  </script>
+</body>
+</html>
